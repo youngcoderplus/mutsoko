@@ -165,6 +165,9 @@
           <span id="submit-label">Sign in</span>
           <span aria-hidden="true">↗</span>
         </button>
+              <a class="button button-secondary button-wide" href="/buyer.html">
+                  Continue browsing as a guest
+              </a>
       </form>
 
       <button class="guest-link" type="button" id="browse-guest">
@@ -291,7 +294,7 @@
         const result = await response.json().catch(() => ({}));
 
         if (!response.ok) {
-          throw new Error(result.message || 'Could not complete that request.');
+          throw new Error(result.error || result.message || 'Could not complete that request.');
         }
 
         const role = result.user?.role || selectedRole;

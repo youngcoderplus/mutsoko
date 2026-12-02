@@ -1,25 +1,34 @@
-const express = require('express');
 const path = require('node:path');
-//const database = require('./database');
+require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+
+const express = require('express');
+const session = require('express-session');
+const database = require('./database');
+
+if (!process.env.SESSION_SECRET) {
+  throw new Error('SESSION_SECRET is missing from the project .env file.');
+}
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-
-// public/ is beside back/, so go up one folder from this file.
 const publicDirectory = path.join(__dirname, '..', 'public');
 
-// Allow future API routes to read JSON request bodies.
 app.use(express.json());
 
-// Serve the HTML pages, CSS, and images inside public/.
-app.use(express.static(publicDirectory));
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: false, // Local HTTP development only; use true with HTTPS in deployment.
+    maxAge: 1000 * 60 * 60 * 24
+  }
+}));
 
-// Open the site's welcome page at http://localhost:3000/
-app.get('/', (req, res) => {
-  res.sendFile(path.join(publicDirectory, 'index.html'));
-});
+app.use('/api/auth', require('./routes/auth'));
 
-// Check whether Node can connect to the configured database.
 app.get('/api/health/db', async (req, res) => {
   try {
     const [rows] = await database.query('SELECT 1 AS connected');
@@ -30,12 +39,14 @@ app.get('/api/health/db', async (req, res) => {
     });
   } catch (error) {
     console.error('Database connection error:', error.message);
-
-    res.status(500).json({
-      server: 'ok',
-      database: 'not connected'
-    });
+    res.status(500).json({ server: 'ok', database: 'not connected' });
   }
+});
+
+app.use(express.static(publicDirectory));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(publicDirectory, 'index.html'));
 });
 
 app.listen(PORT, () => {
