@@ -28,6 +28,10 @@ app.use(session({
 }));
 
 app.use('/api/auth', require('./routes/auth'));
+app.use('/api/products', require('./routes/products'));
+app.use('/api/admin', require('./routes/admin'));
+app.use('/api/sellers', require('./routes/sellers'));
+app.use('/api/contact-attempts', require('./routes/contact-attempts'));
 
 app.get('/api/health/db', async (req, res) => {
   try {
