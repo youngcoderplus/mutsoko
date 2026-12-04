@@ -250,3 +250,4 @@ verificationButton?.addEventListener('click', async () => {
 });
 
 loadVerificationStatus();
+
