@@ -47,6 +47,20 @@ app.get('/api/health/db', async (req, res) => {
   }
 });
 
+app.get('/seller.html', (req, res) => {
+  if (!req.session.user) return res.redirect('/index.html');
+  if (req.session.user.role !== 'seller') return res.sendStatus(403);
+
+  res.sendFile(path.join(__dirname, 'private-pages', 'seller.html'));
+});
+
+app.get('/admin.html', (req, res) => {
+  if (!req.session.user) return res.redirect('/index.html');
+  if (req.session.user.role !== 'admin') return res.sendStatus(403);
+
+  res.sendFile(path.join(__dirname, 'private-pages', 'admin.html'));
+});
+
 app.use(express.static(publicDirectory));
 
 app.get('/', (req, res) => {
