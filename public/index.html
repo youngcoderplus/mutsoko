@@ -297,7 +297,13 @@
           throw new Error(result.error || result.message || 'Could not complete that request.');
         }
 
-        const role = result.user?.role || selectedRole;
+        const role = result.user?.role;
+
+            if (!['buyer', 'seller', 'admin'].includes(role)) {
+              throw new Error('Login response is missing a valid account role.');
+            }
+
+redirectAfterLogin(role);
         message.textContent = 'Success. Taking you to the marketplace…';
         message.classList.add('success');
         redirectAfterLogin(role);

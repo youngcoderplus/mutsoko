@@ -375,8 +375,10 @@
 
                 <input
                     id="item-photo"
+                    name="photo"
                     type="file"
                     accept="image/png,image/jpeg"
+                    required
                 >
 
             </label>
@@ -442,24 +444,7 @@
 
             });
 
-        document
-            .querySelector('#listing-form')
-            .addEventListener('submit', (event) => {
-
-                event.preventDefault();
-
-                dialog.close();
-
-                toast(
-                    'Listing saved as pending. Server upload and admin review will be connected next.'
-                );
-
-                event.target.reset();
-
-                document.querySelector('#upload-label').textContent =
-                    'Add a photo';
-
-            });
+       
 
         document.querySelectorAll('.filter-tab').forEach((tab) => {
 
