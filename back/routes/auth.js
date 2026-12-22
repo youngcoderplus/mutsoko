@@ -37,6 +37,13 @@ router.post('/register', async (req, res) => {
       });
     }
 
+    if (account.account_status !== 'active') {
+      return res.status(403).json({
+        code: 'ACCOUNT_PAUSED',
+        error: 'Your account has been paused. For more information, contact the admin.'
+      });
+    }
+
     const cleanName = name.trim();
     const cleanEmail = email.trim().toLowerCase();
 

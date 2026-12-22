@@ -212,4 +212,153 @@ router.post('/sellers/:id/verification', requireAdmin, async (req, res) => {
   }
 });
 
+
+// All products except ones the admin already removed.
+router.get('/products', requireAdmin, async (req, res) => {
+  try {
+    const [rows] = await database.execute(
+      `SELECT p.id, p.name, p.description, p.category, p.price,
+              p.status, p.created_at,
+              u.name AS seller_name,
+              u.email AS seller_email
+       FROM products p
+       JOIN users u ON u.id = p.seller_id
+       WHERE p.status <> 'removed'
+       ORDER BY p.created_at DESC`
+    );
+
+    res.json({
+  products: rows.map(product => ({
+    ...product,
+    imageUrl: `/api/products/${product.id}/image`
+  }))
+});
+  } catch (error) {
+    console.error('Could not load products:', error.message);
+    res.status(500).json({ error: 'Could not load products.' });
+  }
+});
+
+// Remove a product. Its record is kept as "removed", but the photo is deleted.
+router.delete('/products/:id', requireAdmin, async (req, res) => {
+  if (!/^\d+$/.test(req.params.id)) {
+    return res.status(400).json({ error: 'Invalid product ID.' });
+  }
+
+  try {
+    const [rows] = await database.execute(
+      `SELECT status, image_filename
+       FROM products
+       WHERE id = ?
+       LIMIT 1`,
+      [req.params.id]
+    );
+
+    const product = rows[0];
+
+    if (!product) {
+      return res.status(404).json({ error: 'Product not found.' });
+    }
+
+    if (product.status === 'removed') {
+      return res.json({ message: 'Product is already removed.' });
+    }
+
+    const filename = path.basename(product.image_filename);
+
+    if (filename !== product.image_filename) {
+      return res.status(500).json({ error: 'Invalid stored image filename.' });
+    }
+
+    const imageDirectory = product.status === 'approved'
+      ? approvedDirectory
+      : pendingDirectory;
+
+    await database.execute(
+      `UPDATE products
+       SET status = 'removed'
+       WHERE id = ?`,
+      [req.params.id]
+    );
+
+    await fs.unlink(path.join(imageDirectory, filename)).catch(error => {
+      if (error.code !== 'ENOENT') {
+        console.error('Could not delete product photo:', error.message);
+      }
+    });
+
+    res.json({ message: 'Product removed.' });
+  } catch (error) {
+    console.error('Could not remove product:', error.message);
+    res.status(500).json({ error: 'Could not remove product.' });
+  }
+});
+
+// Account list for the admin page. Never select password_hash.
+router.get('/accounts', requireAdmin, async (req, res) => {
+  try {
+    const [accounts] = await database.execute(
+      `SELECT id, name, email, phone, role, account_status,
+              seller_verification_status, created_at
+       FROM users
+       ORDER BY created_at DESC`
+    );
+
+    res.json({ accounts });
+  } catch (error) {
+    console.error('Could not load accounts:', error.message);
+    res.status(500).json({ error: 'Could not load accounts.' });
+  }
+});
+
+
+
+router.patch('/accounts/:id/status', requireAdmin, async (req, res) => {
+  if (!/^\d+$/.test(req.params.id)) {
+    return res.status(400).json({ error: 'Invalid account ID.' });
+  }
+
+  const accountStatus = req.body.accountStatus;
+
+  if (!['active', 'suspended'].includes(accountStatus)) {
+    return res.status(400).json({ error: 'Status must be active or suspended.' });
+  }
+
+  try {
+    const [rows] = await database.execute(
+      `SELECT id, role, account_status
+       FROM users
+       WHERE id = ?
+       LIMIT 1`,
+      [req.params.id]
+    );
+
+    const account = rows[0];
+
+    if (!account) {
+      return res.status(404).json({ error: 'Account not found.' });
+    }
+
+    if (account.role !== 'seller') {
+      return res.status(400).json({ error: 'Only seller accounts can be paused here.' });
+    }
+
+    await database.execute(
+      `UPDATE users
+       SET account_status = ?
+       WHERE id = ?`,
+      [accountStatus, account.id]
+    );
+
+    res.json({
+      message: accountStatus === 'suspended'
+        ? 'Seller account paused.'
+        : 'Seller account reactivated.'
+    });
+  } catch (error) {
+    console.error('Could not update account status:', error.message);
+    res.status(500).json({ error: 'Could not update the account.' });
+  }
+});
+
 module.exports = router;

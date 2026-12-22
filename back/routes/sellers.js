@@ -3,7 +3,7 @@ const database = require('../database');
 
 const router = express.Router();
 
-function requireSeller(req, res, next) {
+async function requireSeller(req, res, next) {
   if (!req.session.user) {
     return res.status(401).json({ error: 'Sign in first.' });
   }
@@ -12,7 +12,29 @@ function requireSeller(req, res, next) {
     return res.status(403).json({ error: 'A seller account is required.' });
   }
 
-  next();
+  try {
+    const [rows] = await database.execute(
+      `SELECT account_status
+       FROM users
+       WHERE id = ? AND role = 'seller'
+       LIMIT 1`,
+      [req.session.user.id]
+    );
+
+    if (rows.length === 0 || rows[0].account_status !== 'active') {
+      req.session.destroy(() => {});
+
+      return res.status(403).json({
+        code: 'ACCOUNT_PAUSED',
+        error: 'Your account has been paused. For more information, contact the admin.'
+      });
+    }
+
+    next();
+  } catch (error) {
+    console.error('Could not check seller account status:', error.message);
+    res.status(500).json({ error: 'Could not check the seller account.' });
+  }
 }
 
 // Show the signed-in seller their profile and verification status.

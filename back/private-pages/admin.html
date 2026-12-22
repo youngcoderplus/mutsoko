@@ -16,6 +16,175 @@
     >
 
     <link rel="stylesheet" href="css/styles.css">
+    <style>
+                        .all-products-list {
+                display: grid;
+                gap: 10px;
+                }
+
+                .admin-product-row {
+                display: grid;
+                grid-template-columns: 60px minmax(0, 1fr) auto auto;
+                align-items: center;
+                gap: 12px;
+                padding: 12px;
+                border: 1px solid #e9ece5;
+                border-radius: 10px;
+                background: white;
+                }
+
+                .admin-product-row img,
+                .admin-product-placeholder {
+                width: 60px;
+                height: 52px;
+                border-radius: 7px;
+                object-fit: cover;
+                background: #edf1e9;
+                }
+
+                .admin-product-placeholder {
+                display: grid;
+                place-items: center;
+                color: #68815e;
+                font-size: 20px;
+                }
+
+                .admin-product-details {
+                display: grid;
+                gap: 4px;
+                }
+
+                .admin-product-details strong {
+                font-size: 11px;
+                }
+
+                .admin-product-details small {
+                color: #878d82;
+                font-size: 9px;
+                }
+
+                .admin-product-row .button {
+                min-height: 32px;
+                font-size: 9px;
+                }
+
+                @media (max-width: 600px) {
+                .admin-product-row {
+                    grid-template-columns: 48px minmax(0, 1fr) auto;
+                    gap: 8px;
+                }
+
+                .admin-product-row img,
+                .admin-product-placeholder {
+                    width: 48px;
+                    height: 44px;
+                }
+
+                .admin-product-row .status-badge {
+                    grid-column: 2;
+                }
+                }
+
+
+
+
+
+                                .admin-tabs {
+                display: flex;
+                gap: 8px;
+                margin: 24px 0 16px;
+                border-bottom: 1px solid #e8ebe5;
+                }
+
+                .admin-tab {
+                padding: 11px 14px;
+                border: 0;
+                border-bottom: 2px solid transparent;
+                background: transparent;
+                color: #777d73;
+                font-size: 11px;
+                font-weight: 700;
+                cursor: pointer;
+                }
+
+                .admin-tab.active {
+                border-bottom-color: #315b46;
+                color: #315b46;
+                }
+
+                .admin-items {
+                display: grid;
+                gap: 10px;
+                }
+
+                .admin-item {
+                display: grid;
+                grid-template-columns: 60px minmax(0, 1fr) auto auto;
+                align-items: center;
+                gap: 12px;
+                padding: 12px;
+                border: 1px solid #e9ece5;
+                border-radius: 10px;
+                background: white;
+                }
+
+                .admin-item img,
+                .admin-item-image-placeholder {
+                width: 60px;
+                height: 52px;
+                border-radius: 7px;
+                object-fit: cover;
+                background: #edf1e9;
+                }
+
+                .admin-item-image-placeholder {
+                display: grid;
+                place-items: center;
+                color: #68815e;
+                }
+
+                .admin-item-info {
+                display: grid;
+                gap: 4px;
+                }
+
+                .admin-item-info strong {
+                font-size: 11px;
+                }
+
+                .admin-item-info small {
+                color: #878d82;
+                font-size: 9px;
+                }
+
+                .admin-item-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                }
+
+                .admin-item-actions .button {
+                min-height: 32px;
+                padding: 0 10px;
+                font-size: 9px;
+                }
+
+                @media (max-width: 600px) {
+                .admin-item {
+                    grid-template-columns: 48px minmax(0, 1fr);
+                }
+
+                .admin-item img,
+                .admin-item-image-placeholder {
+                    width: 48px;
+                    height: 44px;
+                }
+
+                .admin-item-actions {
+                    grid-column: 2;
+                }
+                }
+    </style>
 </head>
 
 <body class="app-page admin-page">
@@ -54,350 +223,54 @@
 
     </header>
 
-    <main class="admin-main page-wrap">
-
-        <div class="page-title-row">
-
-            <div>
-
-                <span class="eyebrow">
-                    <span class="eyebrow-line"></span>
-                    THE CARE BEHIND THE MARKET
-                </span>
-
-                <h1>
-                    Review desk<span class="heading-spark">.</span>
-                </h1>
-
-                <p class="page-lede">
-                    A thoughtful marketplace starts with a thoughtful review.
-                </p>
-
-            </div>
-
-            <span class="admin-date">
-                MONDAY, OCTOBER 27
-            </span>
-
+    <main>
+                <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button class="admin-tab active" type="button" data-panel="products">
+            All products
+        </button>
+        <button class="admin-tab" type="button" data-panel="accounts">
+            All accounts
+        </button>
+        <button class="admin-tab" type="button" data-panel="verification">
+            Seller verification
+        </button>
         </div>
 
-        <section class="admin-stats">
-
-            <article class="stat-card stat-highlight">
-
-                <span class="stat-icon">◷</span>
-
-                <span class="tiny-label">
-                    NEEDS YOUR EYES
-                </span>
-
-                <strong>4</strong>
-
-                <small>items ready for review</small>
-
-                <span class="stat-decoration">✳</span>
-
-            </article>
-
-            <article class="stat-card">
-
-                <span class="stat-icon stat-icon-blue">♙</span>
-
-                <span class="tiny-label">
-                    SELLER REQUESTS
-                </span>
-
-                <strong>2</strong>
-
-                <small>verification requests</small>
-
-            </article>
-
-            <article class="stat-card">
-
-                <span class="stat-icon stat-icon-peach">▧</span>
-
-                <span class="tiny-label">
-                    LIVE LISTINGS
-                </span>
-
-                <strong>38</strong>
-
-                <small>visible to the community</small>
-
-            </article>
-
-            <article class="stat-card">
-
-                <span class="stat-icon stat-icon-green">↗</span>
-
-                <span class="tiny-label">
-                    ACTIVE SELLERS
-                </span>
-
-                <strong>24</strong>
-
-                <small>making local commerce</small>
-
-            </article>
-
+        <section class="admin-panel" id="panel-products">
+        <div class="section-heading">
+            <div>
+            <span class="tiny-label">MARKETPLACE CATALOG</span>
+            <h2>All products <span class="count-pill" id="product-count">0</span></h2>
+            </div>
+        </div>
+        <div id="all-products-list" class="admin-items">
+            <p>Loading products…</p>
+        </div>
         </section>
 
-        <section class="review-section">
-
-            <div class="section-heading">
-
-                <div>
-
-                    <span class="tiny-label">
-                        YOUR NEXT GOOD DECISION
-                    </span>
-
-                    <h2>
-                        Product reviews
-                        <span class="count-pill count-warm">3</span>
-                    </h2>
-
-                </div>
-
-                <button class="sort-button">
-                    Oldest first <span>⌄</span>
-                </button>
-
+        <section class="admin-panel" id="panel-accounts" hidden>
+        <div class="section-heading">
+            <div>
+            <span class="tiny-label">REGISTERED USERS</span>
+            <h2>All accounts <span class="count-pill" id="account-count">0</span></h2>
             </div>
-
-            <div class="review-list" id="review-list">
-
-                <article class="review-card">
-
-                    <div class="review-image review-image-vase">
-                        🏺
-                        <span>PRIVATE PHOTO</span>
-                    </div>
-
-                    <div class="review-content">
-
-                        <div class="review-meta">
-
-                            <span class="status-badge status-review">
-                                <i></i> Pending review
-                            </span>
-
-                            <span>Submitted 18 min ago</span>
-
-                        </div>
-
-                        <h3>Hand-thrown clay vase</h3>
-
-                        <p class="review-description">
-                            A one-of-a-kind little vase from a weekend
-                            pottery class. Warm natural clay, small glaze
-                            detail. No chips or cracks.
-                        </p>
-
-                        <div class="review-facts">
-
-                            <span>
-                                <small>CATEGORY</small>
-                                Home & living
-                            </span>
-
-                            <span>
-                                <small>ASKING PRICE</small>
-                                KSh 1,700
-                            </span>
-
-                        </div>
-
-                        <div class="review-seller">
-
-                            <span class="seller-avatar peach">A</span>
-
-                            <span>
-                                <strong>Amina Wanjiku</strong>
-                                <small>
-                                    Seller ·
-                                    <span class="verified-text">
-                                        ✓ Verified
-                                    </span>
-                                </small>
-                            </span>
-
-                            <button class="text-link">
-                                View profile ↗
-                            </button>
-
-                        </div>
-
-                        <div class="review-actions">
-
-                            <button class="button button-secondary reject-button">
-                                Decline
-                            </button>
-
-                            <button class="button button-primary approve-button">
-                                Approve listing <span>✓</span>
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-                <article class="review-card">
-
-                    <div class="review-image review-image-chair">
-                        🪑
-                        <span>PRIVATE PHOTO</span>
-                    </div>
-
-                    <div class="review-content">
-
-                        <div class="review-meta">
-
-                            <span class="status-badge status-review">
-                                <i></i> Pending review
-                            </span>
-
-                            <span>Submitted 1 hr ago</span>
-
-                        </div>
-
-                        <h3>Sunny yellow study chair</h3>
-
-                        <p class="review-description">
-                            Comfy chair, sturdy frame and a fresh coat
-                            of paint. Great for a study corner. A few
-                            marks underneath the seat.
-                        </p>
-
-                        <div class="review-facts">
-
-                            <span>
-                                <small>CATEGORY</small>
-                                Home & living
-                            </span>
-
-                            <span>
-                                <small>ASKING PRICE</small>
-                                KSh 2,500
-                            </span>
-
-                        </div>
-
-                        <div class="review-seller">
-
-                            <span class="seller-avatar lilac">D</span>
-
-                            <span>
-                                <strong>David Kariuki</strong>
-                                <small>
-                                    Seller · verification pending
-                                </small>
-                            </span>
-
-                            <button class="text-link">
-                                View profile ↗
-                            </button>
-
-                        </div>
-
-                        <div class="review-actions">
-
-                            <button class="button button-secondary reject-button">
-                                Decline
-                            </button>
-
-                            <button class="button button-primary approve-button">
-                                Approve listing <span>✓</span>
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            <p class="empty-state" id="review-empty" hidden>
-                All clear — no product reviews waiting right now.
-            </p>
-
+        </div>
+        <div id="all-accounts-list" class="admin-items">
+            <p>Loading accounts…</p>
+        </div>
         </section>
 
-        <section class="verification-panel">
-
-            <div class="verification-heading">
-
-                <span class="verification-icon">♙</span>
-
-                <div>
-
-                    <span class="tiny-label">
-                        A LITTLE TRUST GOES A LONG WAY
-                    </span>
-
-                    <h2>
-                        Seller verification
-                        <span class="count-pill">2</span>
-                    </h2>
-
-                    <p>
-                        Review the people asking to become verified sellers.
-                    </p>
-
-                </div>
-
-                <button class="text-link">
-                    See all requests ↗
-                </button>
-
+        <section class="admin-panel" id="panel-verification" hidden>
+        <div class="section-heading">
+            <div>
+            <span class="tiny-label">SELLER TRUST CHECKS</span>
+            <h2>Seller verification <span class="count-pill" id="verification-count">0</span></h2>
             </div>
-
-            <div class="verification-row">
-
-                <span class="seller-avatar lilac">D</span>
-
-                <div>
-                    <strong>David Kariuki</strong>
-                    <small>
-                        Requested seller verification · 1 hr ago
-                    </small>
-                </div>
-
-                <button class="button button-secondary verify-button">
-                    Review request
-                </button>
-
-            </div>
-
-            <div class="verification-row">
-
-                <span class="seller-avatar blue">L</span>
-
-                <div>
-                    <strong>Leah Mwangi</strong>
-                    <small>
-                        Requested seller verification · Yesterday
-                    </small>
-                </div>
-
-                <button class="button button-secondary verify-button">
-                    Review request
-                </button>
-
-            </div>
-
+        </div>
+        <div id="verification-list" class="admin-items">
+            <p>Loading verification requests…</p>
+        </div>
         </section>
-
-        <footer class="admin-footnote">
-            <span>✦</span>
-            Approvals make a listing visible to everyone.
-            Take a moment to check the details and photo.
-        </footer>
-
     </main>
 
     <div
@@ -479,6 +352,7 @@
 
     </script>
     <script src="/js/admin.js" defer></script>
+    
 
 </body>
 </html>

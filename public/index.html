@@ -308,8 +308,7 @@ redirectAfterLogin(role);
         message.classList.add('success');
         redirectAfterLogin(role);
       } catch (error) {
-        message.textContent =
-          `${error.message} Make sure the backend is running and the API route exists.`;
+        message.textContent = error.message;
       } finally {
         submitLabel.textContent = mode === 'register'
           ? 'Create account'
